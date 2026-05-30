@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>EconoVida · Sesión 9 · Recursos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#FDF5F2;color:#1A2332}
+:root{--viu:#F26522;--viu-cl:#FEE8D6;--viu-dk:#C04A0A;--negro:#1A2332;--gris:#F2F2F2;--verde:#1A7A4A;--verde-cl:#D4EDDA}
+
+/* NAV */
+.nav{background:var(--viu);padding:14px 40px;display:flex;align-items:center;gap:16px}
+.nav-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white}
+.nav-logo span{color:var(--viu-cl)}
+.nav-sep{color:rgba(255,255,255,.4);font-size:18px}
+.nav-title{font-size:13px;color:rgba(255,255,255,.85);font-weight:500}
+.nav-btns{margin-left:auto;display:flex;gap:10px}
+.btn-print{padding:7px 20px;border-radius:20px;border:none;background:var(--viu-cl);color:var(--viu);font-family:'Syne',sans-serif;font-weight:700;font-size:12px;cursor:pointer}
+
+/* SECTIONS */
+.section-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--viu);padding:32px 40px 16px;border-bottom:2px solid var(--viu-cl)}
+.section-sub{font-size:13px;color:#666;padding:12px 40px;font-style:italic}
+
+/* TARJETAS */
+.tarjetas-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 40px}
+.tarjeta{background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);page-break-inside:avoid}
+.tarjeta-head{background:var(--viu);padding:16px 20px}
+.tarjeta-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--viu-cl);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.tarjeta-ods{font-size:11px;color:rgba(255,255,255,.7);margin-top:6px}
+.tarjeta-dilema{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:white;line-height:1.3}
+.tarjeta-body{padding:16px 20px}
+.postura-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--viu);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.postura-text{font-size:13px;line-height:1.6;color:var(--negro);background:var(--viu-cl);padding:10px 14px;border-radius:8px;border-left:3px solid var(--viu);margin-bottom:12px}
+.argumento-box{background:var(--gris);border-radius:8px;padding:12px 14px}
+.argumento-label{font-size:10px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.argumento-line{border-bottom:1px solid #ccc;height:22px;margin-bottom:6px}
+
+/* FICHA ESTANDAR */
+.ficha-wrap{padding:20px 40px}
+.ficha{background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:24px;page-break-inside:avoid}
+.ficha-head{background:var(--viu);padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.ficha-head-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:white}
+.ficha-head-badge{background:var(--viu-cl);color:var(--viu);padding:4px 14px;border-radius:20px;font-family:'Syne',sans-serif;font-weight:700;font-size:11px}
+.ficha-datos{padding:14px 24px;background:#FDF5F2;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.dato-item label{font-size:10px;font-weight:700;color:var(--viu);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px}
+.dato-linea{border-bottom:1.5px solid var(--viu);height:20px}
+.ficha-section{padding:14px 24px;border-bottom:1px solid #eee}
+.ficha-section:last-child{border-bottom:none}
+.fs-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--viu);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.linea-texto{border-bottom:1px solid #ddd;height:24px;margin-bottom:6px}
+.mini-table{width:100%;border-collapse:collapse}
+.mini-table th{background:var(--viu-cl);color:var(--viu);font-size:11px;font-weight:700;padding:6px 10px;text-align:left}
+.mini-table td{padding:6px 10px;font-size:12px;border-bottom:1px solid #eee}
+.reflexion-q{font-size:13px;font-weight:600;color:var(--negro);margin-bottom:6px;display:flex;gap:8px}
+.reflexion-num{background:var(--viu);color:white;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* FICHA NEAE */
+.neae-badge{background:#E8DAEF;color:#6C3483;padding:4px 14px;border-radius:20px;font-family:'Syne',sans-serif;font-weight:700;font-size:11px}
+.andamio{background:#E8DAEF;border-left:3px solid #6C3483;border-radius:0 8px 8px 0;padding:8px 12px;font-size:12px;color:#4A235A;font-style:italic;margin-bottom:8px}
+
+@media print{
+  body{background:white}
+  .nav{display:none}
+  .section-title,.section-sub{padding:16px 0 8px}
+  .tarjetas-grid{padding:0;gap:16px}
+  .ficha-wrap{padding:0}
+  @page{margin:15mm;size:A4}
+  .tarjeta,.ficha{box-shadow:none;border:1px solid #ddd}
+  .page-break{page-break-before:always}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-logo">Econo<span>Vida</span></div>
+  <div class="nav-sep">|</div>
+  <div class="nav-title">Sesión 9 · Recursos imprimibles</div>
+  <div class="nav-btns">
+    <button class="btn-print" onclick="window.print()">🖨️ Imprimir todo</button>
+  </div>
+</div>
+
+<!-- TARJETAS DE POSTURA -->
+<div class="section-title">Tarjetas de postura — Debate estructurado</div>
+<div class="section-sub">Imprimir y entregar una tarjeta por equipo al inicio de la sesión. La postura está asignada: el equipo no la elige.</div>
+
+<div class="tarjetas-grid">
+
+  <!-- TARJETA 1 -->
+  <div class="tarjeta">
+    <div class="tarjeta-head">
+      <div class="tarjeta-num">Equipo 1 · Dilema 01</div>
+      <div class="tarjeta-dilema">¿Es mejor comprar ropa barata y nueva o ropa de segunda mano a mayor precio?</div>
+      <div class="tarjeta-ods">ODS 12 · Producción y consumo responsables</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="postura-label">Vuestra postura asignada</div>
+      <div class="postura-text">La ropa barata permite que familias con bajo presupuesto accedan a lo que necesitan. No todo el mundo puede permitirse la ropa de segunda mano de calidad.</div>
+      <div class="argumento-box">
+        <div class="argumento-label">Preparad al menos 2 razones económicas y 1 razón ética</div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARJETA 2 -->
+  <div class="tarjeta">
+    <div class="tarjeta-head">
+      <div class="tarjeta-num">Equipo 2 · Dilema 01</div>
+      <div class="tarjeta-dilema">¿Es mejor comprar ropa barata y nueva o ropa de segunda mano a mayor precio?</div>
+      <div class="tarjeta-ods">ODS 12 · Producción y consumo responsables</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="postura-label">Vuestra postura asignada</div>
+      <div class="postura-text">El fast fashion tiene un coste medioambiental enorme que no se refleja en el precio y que pagamos todos, no solo quien compra.</div>
+      <div class="argumento-box">
+        <div class="argumento-label">Preparad al menos 2 razones económicas y 1 razón ética</div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARJETA 3 -->
+  <div class="tarjeta">
+    <div class="tarjeta-head">
+      <div class="tarjeta-num">Equipo 3 · Dilema 02</div>
+      <div class="tarjeta-dilema">¿Debería la familia elegir el supermercado más barato aunque no sea de proximidad?</div>
+      <div class="tarjeta-ods">ODS 11 · Ciudades y comunidades sostenibles</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="postura-label">Vuestra postura asignada</div>
+      <div class="postura-text">El ahorro económico es prioritario para una familia con presupuesto ajustado. No podemos pedir sacrificios a quienes menos tienen.</div>
+      <div class="argumento-box">
+        <div class="argumento-label">Preparad al menos 2 razones económicas y 1 razón ética</div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARJETA 4 -->
+  <div class="tarjeta">
+    <div class="tarjeta-head">
+      <div class="tarjeta-num">Equipo 4 · Dilema 02</div>
+      <div class="tarjeta-dilema">¿Debería la familia elegir el supermercado más barato aunque no sea de proximidad?</div>
+      <div class="tarjeta-ods">ODS 11 · Ciudades y comunidades sostenibles</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="postura-label">Vuestra postura asignada</div>
+      <div class="postura-text">Comprar en comercio local reduce emisiones, apoya la economía del barrio y genera empleo cercano. El precio no lo dice todo.</div>
+      <div class="argumento-box">
+        <div class="argumento-label">Preparad al menos 2 razones económicas y 1 razón ética</div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARJETA 5 -->
+  <div class="tarjeta">
+    <div class="tarjeta-head">
+      <div class="tarjeta-num">Equipo 5 · Dilema 03</div>
+      <div class="tarjeta-dilema">¿Es responsable comprar un móvil nuevo cuando el antiguo todavía funciona?</div>
+      <div class="tarjeta-ods">ODS 9 y 12 · Industria e innovación / Consumo responsable</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="postura-label">Vuestra postura asignada</div>
+      <div class="postura-text">Si la oferta encaja en el presupuesto y mejora la productividad, es una decisión económicamente racional y legítima.</div>
+      <div class="argumento-box">
+        <div class="argumento-label">Preparad al menos 2 razones económicas y 1 razón ética</div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARJETA 6 (dilema 4 postura A) reutilizable para grupo extra -->
+  <div class="tarjeta">
+    <div class="tarjeta-head">
+      <div class="tarjeta-num">Debate libre · Dilema 04</div>
+      <div class="tarjeta-dilema">¿Tiene sentido pagar más por un producto con certificación ecológica?</div>
+      <div class="tarjeta-ods">ODS 10 y 15 · Reducción de desigualdades / Ecosistemas</div>
+    </div>
+    <div class="tarjeta-body">
+      <div class="postura-label">Para el turno libre de debate</div>
+      <div class="postura-text">El precio mayor financia condiciones laborales justas y prácticas de producción sostenibles. Es una inversión colectiva.</div>
+      <div class="argumento-box">
+        <div class="argumento-label">¿Estás de acuerdo? Anota tu postura personal</div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+        <div class="argumento-line"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FICHA ESTÁNDAR -->
+<div class="page-break"></div>
+<div class="section-title">Ficha de argumento individual — Versión estándar</div>
+<div class="section-sub">Una ficha por alumno. Anverso: argumento para el debate. Reverso: reflexión metacognitiva.</div>
+
+<div class="ficha-wrap">
+  <div class="ficha">
+    <div class="ficha-head">
+      <div class="ficha-head-title">EconoVida · Sesión 9 · Ficha de argumento</div>
+      <div class="ficha-head-badge">Versión estándar</div>
+    </div>
+    <div class="ficha-datos">
+      <div class="dato-item"><label>Nombre</label><div class="dato-linea"></div></div>
+      <div class="dato-item"><label>Familia EconoVida</label><div class="dato-linea"></div></div>
+      <div class="dato-item"><label>Dilema asignado</label><div class="dato-linea"></div></div>
+    </div>
+
+    <div class="ficha-section">
+      <div class="fs-title">Mi postura asignada (cópiala de la tarjeta)</div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+    </div>
+
+    <div class="ficha-section">
+      <div class="fs-title">Mis argumentos para el debate</div>
+      <table class="mini-table">
+        <tr><th>Tipo de argumento</th><th>Desarrollo</th></tr>
+        <tr><td>Razón económica 1</td><td style="min-height:32px"><div class="linea-texto"></div></td></tr>
+        <tr><td>Razón económica 2</td><td><div class="linea-texto"></div></td></tr>
+        <tr><td>Razón ética o medioambiental</td><td><div class="linea-texto"></div></td></tr>
+        <tr><td>ODS vinculado</td><td><div class="linea-texto"></div></td></tr>
+      </table>
+    </div>
+
+    <div class="ficha-section">
+      <div class="fs-title">Mi postura personal (antes del debate)</div>
+      <div style="display:flex;gap:20px;margin-bottom:8px">
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="radio" name="pos"> Estoy de acuerdo con la postura asignada</label>
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="radio" name="pos"> No estoy de acuerdo</label>
+      </div>
+      <div class="linea-texto"></div>
+    </div>
+
+    <!-- REVERSO -->
+    <div class="ficha-section" style="background:#FDF5F2">
+      <div class="fs-title" style="color:#1A5276">↩ Reverso — Reflexión metacognitiva (después del debate)</div>
+      
+      <div class="reflexion-q" style="margin-bottom:4px">
+        <div class="reflexion-num">1</div>
+        <div>¿Ha cambiado el debate tu postura inicial? ¿Por qué?</div>
+      </div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+      <div style="margin-bottom:10px"></div>
+
+      <div class="reflexion-q" style="margin-bottom:4px">
+        <div class="reflexion-num">2</div>
+        <div>¿Qué decisión de las que ha tomado tu familia ficticia cambiarías ahora? ¿Cuál sería la alternativa más sostenible?</div>
+      </div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+      <div style="margin-bottom:10px"></div>
+
+      <div class="reflexion-q" style="margin-bottom:4px">
+        <div class="reflexion-num">3</div>
+        <div>¿Cuál es el ODS que más has trabajado hoy y cómo se relaciona con una decisión de consumo concreta?</div>
+      </div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FICHA NEAE -->
+<div class="page-break"></div>
+<div class="section-title">Ficha de argumento individual — Versión adaptada (NEAE)</div>
+<div class="section-sub">Entregar de forma discreta al alumnado que lo necesite. Incluye andamiaje de inicio de frase.</div>
+
+<div class="ficha-wrap">
+  <div class="ficha">
+    <div class="ficha-head">
+      <div class="ficha-head-title">EconoVida · Sesión 9 · Ficha de argumento</div>
+      <div class="neae-badge">Versión adaptada</div>
+    </div>
+    <div class="ficha-datos">
+      <div class="dato-item"><label>Nombre</label><div class="dato-linea"></div></div>
+      <div class="dato-item"><label>Familia EconoVida</label><div class="dato-linea"></div></div>
+      <div class="dato-item"><label>Dilema asignado</label><div class="dato-linea"></div></div>
+    </div>
+
+    <div class="ficha-section">
+      <div class="fs-title">Mi postura asignada</div>
+      <div class="andamio">Copia aquí la frase de la tarjeta que te ha dado el docente.</div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+    </div>
+
+    <div class="ficha-section">
+      <div class="fs-title">Mis argumentos — completa las frases</div>
+      <div class="andamio">Esta decisión es responsable porque...</div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+      <div class="andamio" style="margin-top:10px">El problema medioambiental o social que puede generar es...</div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+      <div class="andamio" style="margin-top:10px">El ODS que más tiene que ver con este dilema es el número...</div>
+      <div class="linea-texto"></div>
+    </div>
+
+    <div class="ficha-section">
+      <div class="fs-title">¿Estás de acuerdo con la postura que te han asignado?</div>
+      <div style="display:flex;gap:20px;margin-bottom:8px">
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="radio" name="pos2"> Sí</label>
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="radio" name="pos2"> No</label>
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px"><input type="radio" name="pos2"> Depende</label>
+      </div>
+    </div>
+
+    <div class="ficha-section" style="background:#FDF5F2">
+      <div class="fs-title" style="color:#4A235A">↩ Después del debate — completa estas frases</div>
+
+      <div class="andamio">Antes del debate yo pensaba que... y ahora pienso que...</div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+
+      <div class="andamio" style="margin-top:10px">Una decisión de mi familia ficticia que cambiaría ahora sería...</div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+
+      <div class="andamio" style="margin-top:10px">Hoy he aprendido que cuando compro algo, también afecto a...</div>
+      <div class="linea-texto"></div>
+      <div class="linea-texto"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
